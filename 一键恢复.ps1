@@ -1,5 +1,6 @@
-# 一键恢复：让 Windows 11 上的 Internet Explorer 打开本体，而不是跳转 Edge
+﻿# 一键恢复：让 Windows 11 上的 Internet Explorer 打开本体，而不是跳转 Edge
 # 免管理员权限。用法：powershell -ExecutionPolicy Bypass -File .\一键恢复.ps1
+# 文件必须保存为 UTF-8 with BOM，否则 Windows PowerShell 5.1 会把中文按 GBK 读取导致输出乱码。
 # 回滚见 README.md
 
 $ErrorActionPreference = 'Stop'
@@ -31,8 +32,9 @@ foreach ($t in $targets) {
     try {
         [IO.File]::WriteAllText($t, $content, (New-Object Text.UTF8Encoding($false)))
         Write-Host "已创建入口：$t"
-    } catch {
-        Write-Host "写入失败：$t -> $($_.Exception.Message)"
+    }
+    else {
+        Write-Host "写入失败：$t"
     }
 }
 
