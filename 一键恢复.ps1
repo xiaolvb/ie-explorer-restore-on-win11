@@ -32,9 +32,8 @@ foreach ($t in $targets) {
     try {
         [IO.File]::WriteAllText($t, $content, (New-Object Text.UTF8Encoding($false)))
         Write-Host "已创建入口：$t"
-    }
-    else {
-        Write-Host "写入失败：$t"
+    } catch {
+        Write-Host "写入失败：$t -> $($_.Exception.Message)"
     }
 }
 
